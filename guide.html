@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<title>使用指南 · Product Planning</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('planning-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="app.js"></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap topbar">
+<a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
+<nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html" aria-current="page">使用指南</a><a href="releases.html">版本发布</a></nav>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+</div></header>
+<main id="main">
+<div class="wrap docs">
+  <aside>
+    <div class="toc">
+      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.4.0</a></div>
+      <nav aria-label="指南目录">
+        <a href="#start">快速上手</a><a href="#install">安装与启用</a>
+        <span>典型任务</span>
+        <a href="#plan">形成完整规划</a><a href="#portfolio">安排投入顺序</a><a href="#check">检查规划结果</a><a href="#resume">复查与跨会话续接</a>
+        <span>使用参考</span><a href="#compare">同题对照</a>
+        <a href="#shortcuts">常用说法</a><a href="#privacy">数据与权限</a><a href="#faq">常见问题</a>
+      </nav>
+    </div>
+  </aside>
+  <article>
+    <div class="chapter first" id="start">
+      <p class="eyebrow">快速上手</p><h1>从一组访谈到一份产品规划</h1>
+      <p class="lead">在 Codex 选择「产品规划与决策助手」，把这道模拟题发给它。还未安装请先看<a href="#install">安装步骤</a>。</p>
+      <div class="snippet"><p id="try">研发主管希望减少退款规则变更带来的上线缺陷。日班已有同等提醒，两支夜班团队在交班时常漏审，现有提醒不覆盖。业务也想用 AI 预审合同，但十单里八成时间在等签字。请从这些线索形成完整产品规划，区分先查什么、现在投什么。<br>
+先比较现有做法和新增产品，说明卖点、价值怎么量、差异如何证明，最后给路标和改选条件。</p><button data-copy="#try"><i data-icon="copy"></i>复制示例</button></div>
+      <div class="answer"><h3><img alt="" src="mark.svg" width="21">这一步能决定什么</h3>
+        <p>日班先启用已有配置。夜班要查漏审是否造成了本可避免的缺陷。合同先查签字排队和授权。还不能排出研发预算的先后。</p>
+      </div>
+      <p class="tiny">下面可以用同一道题<a href="#plan">补充试点结果</a>，再<a href="#check">检查一份有问题的路标</a>。所有数字都是示例。</p>
+    </div>
+    <section id="install" class="chapter">
+      <h2>安装与启用</h2>
+      <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
+      <h3>1　下载并核对 ZIP</h3>
+      <p>把<a download href="downloads/product-planning-public-0.4.0.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
+      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.4.0.zip"</pre></div>
+      <h3>2　解压到固定目录</h3>
+      <p>请保留解压目录。以下命令只创建新目录，遇到已有同名目录会停止。若这个版本已经安装，直接跳到第 4 步核对。</p>
+      <div class="code"><button data-copy="#unpack" aria-label="复制解压命令"><i data-icon="copy"></i></button><pre id="unpack">base="$HOME/.codex/local-marketplaces/product-planning-public"
+mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
+  unzip -q "$HOME/Downloads/product-planning-public-0.4.0.zip" -d "$base/0.4.0"</pre></div>
+      <h3>3　登记本地市场并安装</h3>
+      <p>确认解压成功后再执行。第一条命令登记这个插件的本地来源，第二条把插件装进 Codex。</p>
+      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.4.0" &amp;&amp;
+  codex plugin add product-planning@product-planning-public</pre></div>
+      <h3>4　确认版本，打开新会话</h3>
+      <div class="code"><button data-copy="#verify" aria-label="复制版本检查命令"><i data-icon="copy"></i></button><pre id="verify">codex plugin list -m product-planning-public --json</pre></div>
+      <p>找到 <code>version</code> 为 <code>0.4.0</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。在新会话里输入 <code>$product-planning</code> 并选中总入口，试一遍<a href="#start">开头的示例</a>。</p>
+    </section>
+    <section class="chapter" id="plan">
+      <h2>形成完整规划</h2>
+      <p>带入自己的项目时，给出有权读取的访谈、现有产品和试用材料即可。客户只有一句要求也能开始，先保留未知项。不要把内部预测写成实测。</p>
+      <h3>在上面的会话里补一条证据</h3>
+      <div class="snippet"><p id="follow">两支夜班团队复盘确认，已指派的评审人忘记复核，导致上线缺陷。主管逐人催办很费时。只加入夜班临期提醒后，同类变更发布后 30 天缺陷率由 4% 降到 3.5%，两期各 200 次发布，达到主管目标，打扰和维护负担可控。平台组能交付维护，错过切换要等一季，延期代价高于推迟报表。IT 管准入，预算未核实。现在怎么选？</p><button data-copy="#follow"><i data-icon="copy"></i>复制追问</button></div>
+      <h3>一份可带去讨论的结果</h3>
+      <dl class="facts">
+        <dt>客户与机会</dt><dd>两支夜班团队在交班时漏审，研发主管负责上线质量。日班已有配置。启动前核实预算、选型和 IT 准入。</dd>
+        <dt>交付与边界</dt><dd>建议在工作台补夜班提醒，由平台组交付维护。优先两队，报表可延期。独立机器人和全公司推广缺少依据。</dd>
+        <dt>卖点</dt><dd>交班时，评审人收到指向待审变更的临期提醒，可以直接复核，减少对主管逐人催办的依赖。</dd>
+        <dt>量化价值</dt><dd>试点记录下降 0.5 个百分点。与主管核实分子是否按出现相关缺陷的发布次数计算，分母是否为同类发布总数。补齐目标原值，同时观察打扰和维护时间。</dd>
+        <dt>相对差异</dt><dd>已有提醒覆盖不到夜班。与人工催办相比究竟能省多少人时，需要同条件对照。</dd>
+        <dt>路标与退出</dt><dd>核准后先覆盖两队，满 30 天复查质量和负担。若没有改善，退回人工并重查原因。其他团队先验证是否有相同问题，再决定是否标准化。</dd>
+      </dl>
+      <p>只问“要做这个功能吗”时，可以只看一项选择和反例。完整规划会把多个机会放在一起比较。</p>
+    </section>
+    <section class="chapter" id="portfolio">
+      <h2>安排投入顺序</h2>
+      <div class="snippet"><p id="port">产品线同时有夜班提醒、合同预审和一个尚无客户反馈的开发工具。只有一个团队可用。比较不做、配置、内置、定制和联合交付，明确主打、验证、暂缓和放弃项，说明被挤掉的机会。哪些事实会让你改变顺序？</p><button data-copy="#port"><i data-icon="copy"></i>复制示例</button></div>
+      <p>已知延期代价只比较了夜班提醒与报表。合同和开发工具还缺损失与可改善空间，不能把验证容易当成值得优先投入。联合方案要分别写单项效果、额外增益和维护责任。</p>
+    </section>
+    <section class="chapter" id="check">
+      <h2>检查规划结果</h2>
+      <p>也可以直接从成稿开始。指定原文和允许核对的记录，检查会按影响指出主张的去留。没提供的材料只会标记为缺依据。</p>
+      <div class="snippet"><p id="audit">只读检查这份草稿，不改原文。“立即自研全公司日夜班催办机器人。夜班试点缺陷率从 4% 降到 2.5%，全部团队都能达到。同期启动合同 AI 预审。”已知日班有同等提醒，两支夜班团队只加临期提醒后，缺陷率从 4% 降到 3.5%，其他团队未测。十单合同八成时间花在等待签字。逐句核对，另查草稿遗漏。</p><button data-copy="#audit"><i data-icon="copy"></i>复制检查题</button></div>
+      <div class="audit">
+        <div><b>保留</b><p>夜班质量目标</p><span>有两队记录，仍需看完整样本、观察期和维护负担。</span></div>
+        <div><b>收窄</b><p>全公司自研</p><span>改为验证两队所需的临期提醒，先复用日班配置。</span></div>
+        <div><b>纠正</b><p>降到 2.5%</p><span>记录是 3.5%。2.5% 只有明确为未来目标时才可单列。</span></div>
+        <div><b>撤下</b><p>全员效果承诺</p><span>未核对其他团队的成因、迁移成本和试用效果。</span></div>
+        <div><b>暂缓</b><p>合同预审立项</p><span>保留缩短审批总周期的目标，查等待原因。</span></div>
+        <div><b>补证</b><p>原稿没提的条件</p><span>预算、谁验收、现有替代、交付责任、何时停止。</span></div>
+      </div>
+      <h3>先看哪些话还能保留</h3>
+      <p>上例中，撤下未经验证的全员承诺属于<strong>必须修改</strong>。把试验的对照办法写具体属于<strong>建议优化</strong>，可以说明替代做法。可选的探索线索<strong>仅供参考</strong>。只问一件事就直接回答。</p>
+      <h3>试用新标准，旧判断会变吗？</h3>
+      <p>可以说“把同任务对照从应当改为必须，用同一份试点稿比较两版，不换版”。只改重要程度会重排意见。要求变严时重看依赖它的结论，适用范围改变还要找旧稿里的遗漏。没有项目依据就不套用特定团队的约定。</p>
+
+      <h3>怎样核对一条意见</h3>
+      <p>访谈说交班时常漏审，提醒具体在何时发出仍待验证。可以建议试验提前提醒，但要把建议与客户现状分开写。</p>
+      <p>平时讨论先看理由。检查规划时，关键意见旁会给出处和适用编号。例如“撤下日班新增开发，现有提醒已经满足需要（上方示例中的日班记录，标准 3.5）”。正式评审还会说明哪些结论有证据、哪些有反证、哪些待核、哪些超出本次范围。</p>
+      <p>程序可辅助核对引文、常见数值及单位。即使数字相同，样本、方向或原因仍可能不同。复杂换算和表格要回查原始材料。一起规划和审稿属于同会话复核，不能替代独立评审。</p>
+    </section>
+    <section class="chapter" id="resume">
+      <h2>复查与跨会话续接</h2>
+      <p>先说明要复查的方向。若同一来源有变动或依赖不清，可能连同相关判断一起重查。中途可以插入一次检查，再说“回到刚才的问题，哪些已定，哪些还要选？”</p>
+      <div class="snippet"><p id="diff">最近十笔合同八成时间在等签字。只更新合同审批，保留原来的条件和目标，指出哪些建议变了。</p><button data-copy="#diff"><i data-icon="copy"></i>复制示例</button></div>
+      <p>现在先查签字排队和授权安排。审批总时长仍是目标。只有材料核查成为主要瓶颈时，才重新考虑智能预审。</p>
+      <h3>切换会话前</h3>
+      <div class="snippet"><p id="handover">我决定只在业务一组试签字轮值两周，不立项开发 AI 助手。研发还没定。给我一段交接摘要，保留原话和出处，不写文件。</p><button data-copy="#handover"><i data-icon="copy"></i>复制示例</button></div>
+      <h3>在新会话里</h3><p>贴入摘要并提供获准查阅的决定原文，再发下面这句。只有摘要时，插件会标出尚未核实的内容。</p>
+      <div class="snippet"><p id="resume-prompt">继续上次的产品规划。只核对我给的会议记录和交接摘要，哪些是原决定，哪些只是建议？合同下一步看什么？</p><button data-copy="#resume-prompt"><i data-icon="copy"></i>复制示例</button></div>
+      <p>要改选或撤回，说明替代哪次决定、适用范围及新的原话。需要保留长记录时，明确授权并指定项目文件。记录失效、冲突或原文找不到时，受影响的决定保留待核。</p>
+    </section>
+    <section class="chapter" id="compare">
+      <h2>同题对照，判断值不值得长期用</h2>
+      <p>选择未参与设计的真实题，隐藏后续决定。由负责人事先确定哪些投入确有依据、哪些应拒绝、哪些可以有不同答案。给三组相同材料、模型、时间和工具预算，分别使用普通对话、完整评价方法和这款插件。用新会话独立重复，隐去来源再评分。</p>
+      <dl class="facts"><dt>错批率</dt><dd>不应投入却建议投入的题数，除以不应投入的题数。</dd><dt>错拒率</dt><dd>证据已足却拒绝或无期限推迟的题数，除以应投入的题数。试点和全面推广分开看。</dd><dt>负责人总用时</dt><dd>从收材料到可作决定，计入阅读、查证、补充和纠错。工具费用与维护成本另记。</dd></dl>
+      <p>还要核对关键遗漏、误报和最差表现。只有在判断质量与总成本没有变差，且错误或人时确实减少时，再考虑扩大使用。还没有这项对照的真实改善数据。</p>
+    </section>
+    <section class="chapter" id="shortcuts">
+      <h2>常用说法</h2>
+      <p>直接说需求即可。也可以用以下快捷入口明确任务。</p>
+      <div class="quick">
+        <button data-copy="#q1"><span id="q1">$product-planning</span>查看三个起点<i data-icon="copy"></i></button>
+        <button data-copy="#q2"><span id="q2">$product-plan</span>形成产品规划<i data-icon="copy"></i></button>
+        <button data-copy="#q3"><span id="q3">$product-check</span>只读检查现稿<i data-icon="copy"></i></button>
+      </div>
+      <p>“先看结论”“只展开业务应用”“列出依据和反例”“只看这次变化”都可以用来控制回答范围。</p>
+    </section>
+    <section class="chapter" id="privacy">
+      <h2>数据与权限</h2>
+      <p>只提供有权交给当前 Codex 环境与所选模型的内容，优先使用脱敏片段。核对程序在本地运行。对话中的问题、摘要和引文仍会由所选模型处理。</p>
+      <p>检查默认只读。插件不在后台同步其他聊天，不代替负责人批准，不自动联系评审人。保存决定或改稿前请明确给出授权和文件范围。</p>
+    </section>
+    <section class="chapter" id="faq">
+      <h2>常见问题</h2>
+      <details><summary>安装后为什么只看到两个入口？<i data-icon="plus"></i></summary><p>先核对安装版本和启用状态，关闭旧会话后新开会话。如果仍只见旧版，检查本地市场指向的目录是否正确，避免同时加载两份同名技能。</p></details>
+      <details><summary>为什么这次建议和上次不同？<i data-icon="plus"></i></summary><p>要求列出原话、条件、证据和新结论。核对材料范围与标准版本。要区分新证据、负责人改选和模型建议，原话应以原始记录为准。</p></details>
+      <details><summary>会逐条输出全部 65 条检查条件吗？<i data-icon="plus"></i></summary><p>日常只展开影响这次选择的内容。需要全面核对时，可以要求按适用条件列出覆盖范围、缺失依据和不适用的原因。</p></details>
+    </section>
+  </article>
+</div>
+
+</main>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<div class="toast" role="status"></div>
+<dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
+</body></html>

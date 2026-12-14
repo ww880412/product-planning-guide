@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<title>版本发布 · Product Planning</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('planning-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="app.js"></script>
+</head>
+<body class="releases">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap topbar">
+<a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
+<nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html">使用指南</a><a href="releases.html" aria-current="page">版本发布</a></nav>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+</div></header>
+<main id="main">
+<div class="wrap releases-body">
+  <div class="release-title"><p class="eyebrow">Product Planning</p><h1>版本发布</h1><p class="lead">产品规划与决策助手 · 下载本地安装包，查看变化与验证范围。</p></div>
+  <section id="current" class="latest">
+    <div class="release-overview">
+      <div class="release-meta"><span class="badge">公开版本</span><time>2026-12-13</time></div>
+      <h2>v0.4.0</h2><h3>哪些值得做，哪些承诺要改？</h3>
+      <p>把客户问题、现有办法和投入放在一起比较，检查一份规划时，保留站得住的判断，指出最小改动。</p>
+      <ul class="checked"><li>规划时比较新增、复用与暂缓，说明新证据怎样改变选择。</li><li>查稿时按必须修改、建议优化和仅供参考分组，只显示有内容的部分。</li><li>用同一份草稿试分新标准，只复查受影响的结论。项目验收约定需由你提供原文。</li></ul>
+    </div>
+    <div class="download-pane">
+      <div class="package"><div><i data-icon="box"></i></div><div><strong>Codex 插件包</strong><span>ZIP　·　52.2 KB</span></div></div>
+      <a class="button" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载 v0.4.0</a>
+      <a class="install-link" href="guide.html#install">查看安装步骤 <i data-icon="arrow"></i></a>
+      <div class="hash"><div><a download href="downloads/product-planning-public-0.4.0.zip.sha256">SHA-256<i data-icon="download"></i></a><button data-copy="#sha"><i data-icon="copy"></i>复制</button></div><code id="sha">21ddfa72eb7b6e2323c54152b3ec8ecf903f869f95a22e979afe8f4b22d6bfde</code></div>
+    </div>
+  </section>
+  <section class="environment">
+    <i data-icon="shield"></i><div><h3>兼容与验证</h3>
+    <p>需要支持本地插件的 Codex 和 Python 3。本版通过 Codex CLI 0.177.4 隔离安装和三个入口的读取检查，验证了分级、同稿试分和局部复查。示例均为模拟，实际判断仍需核对原始材料。</p>
+    <p><a class="textlink" href="guide.html#start">用同一道模拟题检查规划和审稿 <i data-icon="arrow"></i></a></p>
+    <p>持续讨论需要可核对的项目记录。摘要可以带到新会话，插件无法自行找回其他聊天。核对原话时请以原始材料为准。</p></div>
+  </section>
+  <section class="release-section" id="upgrade">
+    <h2>升级与回退</h2>
+    <details open><summary>从旧版本升级<i data-icon="plus"></i></summary>
+      <div><ol>
+        <li>先运行 <code>codex plugin list -m product-planning-public --json</code> 记下已安装版本、来源和状态。保留原包、原解压目录及已授权的项目记录。</li>
+        <li>更新页面或下载 ZIP 不会切换已安装版本。按照<a href="guide.html#install">安装指南前两步</a>校验并解压新版。若已启用当前版本，无需更换。</li>
+        <li>只有确认 <code>product-planning-public</code> 由这个插件独占，且已获准卸载和替换时，才执行下面两条命令。期间插件会短时不可用。若市场还有其他插件，请保留市场并交由管理员处理。</li>
+      </ol>
+      <div class="code"><button data-copy="#remove" aria-label="复制移除命令"><i data-icon="copy"></i></button><pre id="remove">codex plugin remove product-planning@product-planning-public &amp;&amp;
+  codex plugin marketplace remove product-planning-public</pre></div>
+      <p>确认移除成功，按<a href="guide.html#install-command">第 3、4 步</a>登记新目录并安装。新开会话，用同一个需求复查入口和回答。若任一步失败，先核对实际状态。</p></div>
+    </details>
+    <details><summary>如何恢复之前的版本？<i data-icon="plus"></i></summary>
+      <div><p>如已有可信旧包，请先核对原校验值。使用保留的旧目录，按相同替换顺序登记旧版来源并安装，再核对启用状态。请把命令里的版本号换成所选版本。</p><p>切换版本不改变原始决定。旧版可能不支持新版的续接记录，重新核对时请提供原始材料。</p></div>
+    </details>
+  </section>
+  <section class="release-section" id="history"><h2>历史版本</h2><p>这是首个公开版本。</p></section>
+</div>
+
+</main>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<div class="toast" role="status"></div>
+<dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
+</body></html>

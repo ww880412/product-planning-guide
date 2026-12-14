@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<title>产品首页 · Product Planning</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('planning-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="app.js"></script>
+</head>
+<body class="index">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="wrap topbar">
+<a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
+<nav aria-label="主导航"><a href="index.html" aria-current="page">产品首页</a><a href="guide.html">使用指南</a><a href="releases.html">版本发布</a></nav>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="wrap intro">
+    <div class="copy">
+      <a href="releases.html" class="news"><span>v0.4.0</span>产品规划与决策助手<i data-icon="arrow"></i></a>
+      <h1>从市场痛点，<br><em>到值得投入的产品。</em></h1>
+      <p class="lead">把访谈、现有方案和路标交给 Codex。<br>判断哪些需求该进下一版，再逐条核对规划里的投入、数字和承诺。</p>
+      <div class="actions"><a class="button" href="guide.html">试做一份规划<i data-icon="arrow"></i></a><a class="button secondary" href="#case"><i data-icon="play"></i>看决策过程</a></div>
+    </div>
+    <div class="illustration"><img src="layers.svg" width="660" height="510" alt="从客户痛点、产品取舍到规划检查，逐层判断产品方向"></div>
+  </div>
+</section>
+<section id="case" class="band block">
+  <div class="wrap">
+    <div class="heading"><div><p class="eyebrow">模拟案例 · 同一批材料</p><h2>下一版，先满足谁的需求？</h2></div>
+      <div class="segmented" role="group" aria-label="切换模拟案例"><button data-case="0" aria-pressed="true"><i data-icon="code"></i>研发交班</button><button data-case="1" aria-pressed="false"><i data-icon="file"></i>合同审批</button></div>
+    </div>
+    <div class="example">
+      <div class="scenario">
+        <p class="kicker"><i data-icon="message"></i>评审会上的提案</p>
+        <h3 id="quote">“能给全公司加个提醒，减少上线缺陷吗？”</h3>
+        <div class="steps" role="group" aria-label="判断步骤">
+          <button data-step="0" aria-pressed="true"><b>01</b>看客户现场<i data-icon="chevron"></i></button>
+          <button data-step="1" aria-pressed="false"><b>02</b>比较投入<i data-icon="chevron"></i></button>
+          <button data-step="2" aria-pressed="false"><b>03</b>形成规划<i data-icon="chevron"></i></button>
+          <button data-step="3" aria-pressed="false"><b>04</b>反查原稿<i data-icon="chevron"></i></button>
+        </div>
+      </div>
+      <div class="outcome">
+        <div class="example-head"><span><img src="mark.svg" width="21" alt="">规划助手</span><span class="tiny">模拟数据</span></div>
+        <div aria-live="polite" id="result"></div>
+        <div class="example-end"><button data-copy="#question" class="plain"><i data-icon="copy"></i>复制这一问</button><button id="next" class="textlink">下一步<i data-icon="arrow"></i></button></div>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 切换示例，也可以在使用指南中直接阅读完整案例。</noscript>
+    <div class="comparison"><div><span>原提案</span><p id="before"></p></div><i data-icon="arrow"></i><div><span>建议带回评审会的结论</span><p id="after"></p></div></div>
+  </div>
+</section>
+<section class="block wrap" id="uses">
+  <p class="eyebrow">规划 · 检查 · 复查</p><h2>把选择和依据一起带进评审会</h2>
+  <div class="use-list">
+    <a href="guide.html#plan"><i data-icon="layers"></i><h3>哪些需求该做成产品？</h3><p>从客户遇到的损失出发，查现有做法还缺什么。拿到产品组合、客户换用的理由、验收指标和投入顺序。</p><span>看完整规划 <i data-icon="arrow"></i></span></a>
+    <a href="guide.html#check"><i data-icon="checkfile"></i><h3>哪句承诺站不住？</h3><p>对照原始证据，保留能成立的部分。分清哪些承诺必须改、哪些做法值得优化，哪些只是可选的思路。</p><span>看逐句检查 <i data-icon="arrow"></i></span></a>
+    <a href="guide.html#resume"><i data-icon="history"></i><h3>什么证据会让你改选？</h3><p>新证据或标准变化后，区分哪些判断要重查、哪些仍有依据。试用新标准前后，可以对照同一份稿件。</p><span>看如何续接 <i data-icon="arrow"></i></span></a>
+  </div>
+</section>
+<section class="proof band"><div class="wrap proof-inner">
+  <div><p class="eyebrow">用自己的项目验证</p><h2>多用一个插件，<br>决策会更好吗？</h2>
+  <p>选一份做过决定的规划，先藏起结果。让普通对话、拿到同一套方法的对话和插件分别处理相同材料。检查谁能指出改变结论的那条证据。</p>
+  <a class="textlink" href="guide.html#compare">试一次同题对照 <i data-icon="arrow"></i></a></div>
+  <dl><div><dt>少错批</dt><dd>已有配置能解决的问题，还有多少被建议重新开发？</dd></div>
+  <div><dt>少错拒</dt><dd>有证据、能交付的机会，还有多少被无限期搁置？</dd></div>
+  <div><dt>看总用时</dt><dd>算上核实依据、纠错和补材料，负责人多久能作出决定？</dd></div></dl>
+</div></section>
+<section><div class="wrap bottom"><div><h2>从你手上的一份材料开始</h2><p>先试模拟题，再带入有权使用的客户材料。<a href="releases.html">查看本版验证范围</a></p></div><a class="button" href="guide.html#start">复制完整示例<i data-icon="arrow"></i></a></div></section>
+
+</main>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<div class="toast" role="status"></div>
+<dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
+</body></html>
