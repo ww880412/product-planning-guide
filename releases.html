@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<meta name="description" content="在 Codex 使用产品规划与决策助手，分步做战略、产品与业务规划，独立判断机会、产品、商业模式、资源取舍和现有规划。">
 <title>版本发布 · Product Planning</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="styles.css">
@@ -16,29 +16,39 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html">使用指南</a><a href="releases.html" aria-current="page">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.21.2.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
 <div class="wrap releases-body">
-  <div class="release-title"><p class="eyebrow">Product Planning</p><h1>版本发布</h1><p class="lead">产品规划与决策助手 · 下载本地安装包，查看变化与验证范围。</p></div>
+  <div class="release-title">
+    <p class="eyebrow">产品规划与决策助手　/　版本发布</p>
+    <h1>安装 v0.21.2 到 Codex</h1>
+    <p class="lead">首次使用请下载插件并按指南安装。已有旧版请先看<a class="textlink" href="#upgrade">升级与回退</a>，保留原安装目录。</p>
+  </div>
   <section id="current" class="latest">
     <div class="release-overview">
-      <div class="release-meta"><span class="badge">公开版本</span><time>2026-12-13</time></div>
-      <h2>v0.4.0</h2><h3>哪些值得做，哪些承诺要改？</h3>
-      <p>把客户问题、现有办法和投入放在一起比较，检查一份规划时，保留站得住的判断，指出最小改动。</p>
-      <ul class="checked"><li>规划时比较新增、复用与暂缓，说明新证据怎样改变选择。</li><li>查稿时按必须修改、建议优化和仅供参考分组，只显示有内容的部分。</li><li>用同一份草稿试分新标准，只复查受影响的结论。项目验收约定需由你提供原文。</li></ul>
+      <div class="release-meta"><span class="badge">公开版本</span><time>2026-12-20</time></div>
+      <h2>从方向选择到产品路标与经营目标</h2>
+      <p>三条规划工作流都能从中途进入，单独判断一个问题也可以。</p>
+      <ul class="checked"><li>战略规划比较主攻方向、产品组合和资源分配。</li><li>产品规划从客户问题推到产品定义、竞争力与版本路标。</li><li>业务规划核对目标客户、收费、交付上限和资源缺口。</li><li>保留五项独立判断，支持插问、暂停和带摘要接续。</li></ul>
     </div>
     <div class="download-pane">
-      <div class="package"><div><i data-icon="box"></i></div><div><strong>Codex 插件包</strong><span>ZIP　·　52.2 KB</span></div></div>
-      <a class="button" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载 v0.4.0</a>
+      <div class="package"><div><i data-icon="box"></i></div><div><strong>Codex 插件包</strong><span>ZIP　·　173.2 KB</span></div></div>
+      <a class="button" download href="downloads/product-planning-public-0.21.2.zip"><i data-icon="download"></i>下载 v0.21.2</a>
       <a class="install-link" href="guide.html#install">查看安装步骤 <i data-icon="arrow"></i></a>
-      <div class="hash"><div><a download href="downloads/product-planning-public-0.4.0.zip.sha256">SHA-256<i data-icon="download"></i></a><button data-copy="#sha"><i data-icon="copy"></i>复制</button></div><code id="sha">21ddfa72eb7b6e2323c54152b3ec8ecf903f869f95a22e979afe8f4b22d6bfde</code></div>
+      <div class="hash"><div><a download href="downloads/product-planning-public-0.21.2.zip.sha256">SHA-256<i data-icon="download"></i></a><button data-copy="#sha"><i data-icon="copy"></i>复制</button></div><code id="sha">43f65f21576f6377be2c5b493922620197ca29bdce028ab43489809fb21b1ea9</code></div>
     </div>
+  </section>
+  <section class="release-section">
+    <h2>安装后怎么试</h2>
+    <p>在新会话用 @ 选中「产品规划与决策助手」，发送 <code>workflows</code> 查看三条工作流。选一道模拟题，核对它是否遵守题目里的资源和交付限制。</p>
+    <div class="jump"><a href="guide.html#strategy">一支团队怎么分配 <i data-icon="arrow"></i></a><a href="guide.html#product">首版先做什么 <i data-icon="arrow"></i></a><a href="guide.html#business">25 万能否兑现 <i data-icon="arrow"></i></a></div>
+    <p>只做一次判断时发送 <code>skills</code>，查看<a href="guide.html#shortcuts">五项独立能力</a>和完整规划、检查与接续的用法。</p>
   </section>
   <section class="environment">
     <i data-icon="shield"></i><div><h3>兼容与验证</h3>
-    <p>需要支持本地插件的 Codex 和 Python 3。本版通过 Codex CLI 0.177.4 隔离安装和三个入口的读取检查，验证了分级、同稿试分和局部复查。示例均为模拟，实际判断仍需核对原始材料。</p>
-    <p><a class="textlink" href="guide.html#start">用同一道模拟题检查规划和审稿 <i data-icon="arrow"></i></a></p>
+    <p>需要支持本地插件的 Codex 和 Python 3。公开包已在隔离环境完成安装，8 个入口均启用。页面案例为模拟数据，实际投入和收入仍需用自己的材料验证。</p>
+    <p><a class="textlink" href="guide.html#start">查看工作流与进度控制 <i data-icon="arrow"></i></a></p>
     <p>持续讨论需要可核对的项目记录。摘要可以带到新会话，插件无法自行找回其他聊天。核对原话时请以原始材料为准。</p></div>
   </section>
   <section class="release-section" id="upgrade">
@@ -57,11 +67,11 @@
       <div><p>如已有可信旧包，请先核对原校验值。使用保留的旧目录，按相同替换顺序登记旧版来源并安装，再核对启用状态。请把命令里的版本号换成所选版本。</p><p>切换版本不改变原始决定。旧版可能不支持新版的续接记录，重新核对时请提供原始材料。</p></div>
     </details>
   </section>
-  <section class="release-section" id="history"><h2>历史版本</h2><p>这是首个公开版本。</p></section>
+  <section class="release-section" id="history"><h2>历史版本</h2><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.4.0">v0.4.0 · 版本说明与下载</a></p></section>
 </div>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.21.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>

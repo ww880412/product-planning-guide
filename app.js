@@ -108,3 +108,16 @@ if(one('#case')){
   one('#next').onclick=()=>{step=(step+1)%4;show()};
   show();
 }
+
+const routes = all('[data-route]');
+for (const button of routes) {
+  button.onclick = () => {
+    for (const other of routes) {
+      other.setAttribute('aria-pressed', String(button === other));
+      one('#'+other.getAttribute('aria-controls')).hidden = button !== other;
+    }
+    if (matchMedia('(max-width:740px)').matches) {
+      one('.panels').scrollIntoView({block: 'nearest'});
+    }
+  };
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<meta name="description" content="在 Codex 使用产品规划与决策助手，分步做战略、产品与业务规划，独立判断机会、产品、商业模式、资源取舍和现有规划。">
 <title>使用指南 · Product Planning</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="styles.css">
@@ -16,16 +16,16 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html" aria-current="page">使用指南</a><a href="releases.html">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.21.2.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
 <div class="wrap docs">
   <aside>
     <div class="toc">
-      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.4.0</a></div>
+      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.21.2</a></div>
       <nav aria-label="指南目录">
         <a href="#start">快速上手</a><a href="#install">安装与启用</a>
-        <span>典型任务</span>
+        <span>三条工作流</span><a href="#strategy">战略规划</a><a href="#product">产品规划</a><a href="#business">业务规划</a><span>典型任务</span><a href="#practice">完整案例</a>
         <a href="#plan">形成完整规划</a><a href="#portfolio">安排投入顺序</a><a href="#check">检查规划结果</a><a href="#resume">复查与跨会话续接</a>
         <span>使用参考</span><a href="#compare">同题对照</a>
         <a href="#shortcuts">常用说法</a><a href="#privacy">数据与权限</a><a href="#faq">常见问题</a>
@@ -33,8 +33,57 @@
     </div>
   </aside>
   <article>
-    <div class="chapter first" id="start">
-      <p class="eyebrow">快速上手</p><h1>从一组访谈到一份产品规划</h1>
+    <section class="chapter first" id="start">
+      <p class="eyebrow">产品规划与决策助手　/　快速上手</p>
+      <h1>先选你要做的决定</h1>
+      <p class="lead"><a href="#install">安装插件</a>后，在 Codex 新会话用 @ 选中「产品规划与决策助手」。可直接说目标，也可以复制下方的示例。以下均为模拟情境。</p>
+      <div class="jump"><a href="#strategy">选方向 <i data-icon="arrow"></i></a><a href="#product">定产品 <i data-icon="arrow"></i></a><a href="#business">核目标 <i data-icon="arrow"></i></a></div>
+      <p>尚未选好就说“推荐一条工作流，先别执行”。只想判断一件事，直接用<a href="#shortcuts">五项独立能力</a>。一次成稿和检查现稿也可单独使用。</p>
+      <h3>如何控制进度</h3>
+      <p>随时说“到哪了”或“进入下一步”。插问后回到原步骤。要换会话就说“暂停，给我交接摘要”，然后把摘要带到新会话继续。说“按讨论稿收口”保留未证实的假设，说“取消”停止推进。</p>
+    </section>
+    <section id="install" class="chapter">
+      <h2>安装与启用</h2>
+      <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
+      <h3>1　下载并核对 ZIP</h3>
+      <p>把<a download href="downloads/product-planning-public-0.21.2.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
+      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.21.2.zip"</pre></div>
+      <h3>2　解压到固定目录</h3>
+      <p>请保留解压目录。以下命令只创建新目录，遇到已有同名目录会停止。若这个版本已经安装，直接跳到第 4 步核对。</p>
+      <div class="code"><button data-copy="#unpack" aria-label="复制解压命令"><i data-icon="copy"></i></button><pre id="unpack">base="$HOME/.codex/local-marketplaces/product-planning-public"
+mkdir -p "$base" &amp;&amp; mkdir "$base/0.21.2" &amp;&amp;
+  unzip -q "$HOME/Downloads/product-planning-public-0.21.2.zip" -d "$base/0.21.2"</pre></div>
+      <h3>3　登记本地市场并安装</h3>
+      <p>确认解压成功后再执行。第一条命令登记这个插件的本地来源，第二条把插件装进 Codex。</p>
+      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.21.2" &amp;&amp;
+  codex plugin add product-planning@product-planning-public</pre></div>
+      <h3>4　确认版本，打开新会话</h3>
+      <div class="code"><button data-copy="#verify" aria-label="复制版本检查命令"><i data-icon="copy"></i></button><pre id="verify">codex plugin list -m product-planning-public --json</pre></div>
+      <p>找到 <code>version</code> 为 <code>0.21.2</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。新开会话，用 @ 选中插件后发送 <code>workflows</code>，再试一道<a href="#strategy">战略规划题</a>。</p>
+    </section>
+    <section id="strategy" class="chapter">
+      <p class="eyebrow">01 / 战略规划</p><h2>有限的资源，投在哪条线上？</h2>
+      <p>市场机会 → 自身优势 → 备选路径 → 产品组合 → 资源取舍 → 验证假设</p>
+      <div class="snippet"><p id="flow-strategy">$product-planning strategy 盘点工具有 5 家存量客户，大屏只有 1 家提出定制。两者可能共用异常核对能力。只有一支交付团队，怎么分配资源？什么条件下应当改选？</p><button data-copy="#flow-strategy"><i data-icon="copy"></i>复制示例</button></div>
+      <div class="answer"><h3>示例判断</h3><p>先保盘点交付，单独核算大屏定制的收益。验证异常核对能否复用，再决定是否共建。</p></div>
+      <p>把选定方向和资源上限交给产品规划，或先用业务规划验证付费条件。</p>
+    </section>
+    <section id="product" class="chapter">
+      <p class="eyebrow">02 / 产品规划</p><h2>客户为什么换，下一版做什么？</h2>
+      <p>市场洞察 → 产品判断 → 产品定义 → 竞争力判断 → 规划取舍与路标</p>
+      <div class="snippet"><p id="flow-product">$product-planning product 药房店员每天手工核查库存，库存数据每小时更新，补货必须由药师审批。从产品定义开始，比较缺货预警和自动补货，给出首版边界与验证方法。</p><button data-copy="#flow-product"><i data-icon="copy"></i>复制示例</button></div>
+      <div class="answer"><h3>示例判断</h3><p>首版做缺货预警，药师保留审批权。并行对照人工全查，核实能否省时且不增加漏查。</p></div>
+      <p>产品价值成立后，再用业务规划核对谁愿意付费、合同是否已有权益。</p>
+    </section>
+    <section id="business" class="chapter">
+      <p class="eyebrow">03 / 业务规划</p><h2>收入目标靠哪些客户和产能兑现？</h2>
+      <p>市场细分 → 竞争格局 → 客户选择 → 目标与商业模式 → 经营策略 → 经营与资源保障</p>
+      <div class="snippet"><p id="flow-business">$product-planning business 能接触 10 家客户，4 家合同里已含使用权，其余每家可新签 5 万。本季最多交付 3 家，目标新签并交付 25 万。请核对客户选择、缺口和资源条件。</p><button data-copy="#flow-business"><i data-icon="copy"></i>复制示例</button></div>
+      <div class="answer"><h3>示例判断</h3><p>6 家可新签，交付上限 15 万，至少缺 10 万。保住目标要拿下 5 家，同时增加 2 家交付能力。</p></div>
+      <p>如果主要限制来自交付，把瓶颈带回产品规划。只有资源分配需要重选时，才回到战略规划。</p>
+    </section>
+    <div class="chapter" id="practice">
+      <p class="eyebrow">模拟案例</p><h2>从一组访谈到一份产品规划</h2>
       <p class="lead">在 Codex 选择「产品规划与决策助手」，把这道模拟题发给它。还未安装请先看<a href="#install">安装步骤</a>。</p>
       <div class="snippet"><p id="try">研发主管希望减少退款规则变更带来的上线缺陷。日班已有同等提醒，两支夜班团队在交班时常漏审，现有提醒不覆盖。业务也想用 AI 预审合同，但十单里八成时间在等签字。请从这些线索形成完整产品规划，区分先查什么、现在投什么。<br>
 先比较现有做法和新增产品，说明卖点、价值怎么量、差异如何证明，最后给路标和改选条件。</p><button data-copy="#try"><i data-icon="copy"></i>复制示例</button></div>
@@ -43,25 +92,6 @@
       </div>
       <p class="tiny">下面可以用同一道题<a href="#plan">补充试点结果</a>，再<a href="#check">检查一份有问题的路标</a>。所有数字都是示例。</p>
     </div>
-    <section id="install" class="chapter">
-      <h2>安装与启用</h2>
-      <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
-      <h3>1　下载并核对 ZIP</h3>
-      <p>把<a download href="downloads/product-planning-public-0.4.0.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
-      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.4.0.zip"</pre></div>
-      <h3>2　解压到固定目录</h3>
-      <p>请保留解压目录。以下命令只创建新目录，遇到已有同名目录会停止。若这个版本已经安装，直接跳到第 4 步核对。</p>
-      <div class="code"><button data-copy="#unpack" aria-label="复制解压命令"><i data-icon="copy"></i></button><pre id="unpack">base="$HOME/.codex/local-marketplaces/product-planning-public"
-mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
-  unzip -q "$HOME/Downloads/product-planning-public-0.4.0.zip" -d "$base/0.4.0"</pre></div>
-      <h3>3　登记本地市场并安装</h3>
-      <p>确认解压成功后再执行。第一条命令登记这个插件的本地来源，第二条把插件装进 Codex。</p>
-      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.4.0" &amp;&amp;
-  codex plugin add product-planning@product-planning-public</pre></div>
-      <h3>4　确认版本，打开新会话</h3>
-      <div class="code"><button data-copy="#verify" aria-label="复制版本检查命令"><i data-icon="copy"></i></button><pre id="verify">codex plugin list -m product-planning-public --json</pre></div>
-      <p>找到 <code>version</code> 为 <code>0.4.0</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。在新会话里输入 <code>$product-planning</code> 并选中总入口，试一遍<a href="#start">开头的示例</a>。</p>
-    </section>
     <section class="chapter" id="plan">
       <h2>形成完整规划</h2>
       <p>带入自己的项目时，给出有权读取的访谈、现有产品和试用材料即可。客户只有一句要求也能开始，先保留未知项。不要把内部预测写成实测。</p>
@@ -102,8 +132,8 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
 
       <h3>怎样核对一条意见</h3>
       <p>访谈说交班时常漏审，提醒具体在何时发出仍待验证。可以建议试验提前提醒，但要把建议与客户现状分开写。</p>
-      <p>平时讨论先看理由。检查规划时，关键意见旁会给出处和适用编号。例如“撤下日班新增开发，现有提醒已经满足需要（上方示例中的日班记录，标准 3.5）”。正式评审还会说明哪些结论有证据、哪些有反证、哪些待核、哪些超出本次范围。</p>
-      <p>程序可辅助核对引文、常见数值及单位。即使数字相同，样本、方向或原因仍可能不同。复杂换算和表格要回查原始材料。一起规划和审稿属于同会话复核，不能替代独立评审。</p>
+      <p>规划和评审都先看市场洞察与独立产品判断，再看产品定义、竞争力和规划取舍。同一项工作上核对具体卖点、可量化价值和创新差异。先说明主张成立到哪，哪项改变最影响规划。问选型时再比较客户怎么选。要求“讲简单一点”时，报告开头和聊天仍说明核心判断及理由。追问上一版时，先查两稿是否共同误读原问题，再对照实际回复与报告，说明哪些变了、哪些仍成立。报告依据中可查原文和适用编号。例如“撤下日班新增开发，现有提醒已经满足需要（上方示例中的日班记录，标准 3.5）”。正式评审还会说明哪些结论有证据、哪些有反证、哪些待核、哪些超出本次范围。</p>
+      <p>完整规划评审会在关键意见旁标出标准编号。要追溯时可以说“附上每项主张的原文、卖点、价值、创新、替代办法和改判条件”。程序可辅助核对引文、结果与衡量指标、常见数值及单位。即使数字相同，样本、方向或原因仍可能不同。复杂换算和表格要回查原始材料。一起规划和审稿属于同会话复核，不能替代独立评审。</p>
     </section>
     <section class="chapter" id="resume">
       <h2>复查与跨会话续接</h2>
@@ -124,13 +154,24 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
     </section>
     <section class="chapter" id="shortcuts">
       <h2>常用说法</h2>
-      <p>直接说需求即可。也可以用以下快捷入口明确任务。</p>
+      <p>选中总入口，直接说这次要做的决定。需要分步讨论时，说“带我做战略规划”“分步做产品规划”或“从经营目标倒推业务规划”。可以随时问“到哪了”、暂停或继续。问“该用哪个”只会得到推荐，回复“就用这个”再执行。只输入问题时，宿主可能直接作答。</p>
       <div class="quick">
-        <button data-copy="#q1"><span id="q1">$product-planning</span>查看三个起点<i data-icon="copy"></i></button>
+        <button data-copy="#qflows"><span id="qflows">$product-planning workflows</span>查看三条规划工作流<i data-icon="copy"></i></button>
+        <button data-copy="#q1"><span id="q1">$product-planning skills</span>查看用途和点名方式<i data-icon="copy"></i></button>
         <button data-copy="#q2"><span id="q2">$product-plan</span>形成产品规划<i data-icon="copy"></i></button>
         <button data-copy="#q3"><span id="q3">$product-check</span>只读检查现稿<i data-icon="copy"></i></button>
       </div>
-      <p>“先看结论”“只展开业务应用”“列出依据和反例”“只看这次变化”都可以用来控制回答范围。</p>
+      <p>同一份规划，“只核收入目标”用业务判断，“下季度只能投一边，先保谁”比较投入，“整案哪项决定最该改”用产品规划审阅。只说“检查一下”仍用普通短评。也可以点名以下任一项，附上问题与材料。</p>
+      <div class="quick">
+        <button data-copy="#direct0"><span id="direct0">$product-opportunity</span>产品机会探索<i data-icon="copy"></i></button>
+        <button data-copy="#direct1"><span id="direct1">$product-judgment</span>产品判断<i data-icon="copy"></i></button>
+        <button data-copy="#direct2"><span id="direct2">$business-judgment</span>业务判断<i data-icon="copy"></i></button>
+        <button data-copy="#direct3"><span id="direct3">$planning-tradeoffs</span>综合决策与取舍<i data-icon="copy"></i></button>
+        <button data-copy="#direct4"><span id="direct4">$plan-review</span>产品规划审阅<i data-icon="copy"></i></button>
+      </div>
+      <p>需要两种意见时，说明“请甲和乙分别判断这项产品是否值得单独销售”。甲从目标和交付看，乙从竞争和取舍看。两条思路可以得到相同结论。</p>
+      <p>要先听独立判断，可在新会话只给事实和约束，收到建议后再发原稿。原稿已在对话里时，只能做读稿后的复核。</p>
+      <p>插问另一件事时，原题停在原处。说“回到原来的规划，只看这次变化”再继续。换会话请带上原记录。</p>
     </section>
     <section class="chapter" id="privacy">
       <h2>数据与权限</h2>
@@ -139,7 +180,7 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
     </section>
     <section class="chapter" id="faq">
       <h2>常见问题</h2>
-      <details><summary>安装后为什么只看到两个入口？<i data-icon="plus"></i></summary><p>先核对安装版本和启用状态，关闭旧会话后新开会话。如果仍只见旧版，检查本地市场指向的目录是否正确，避免同时加载两份同名技能。</p></details>
+      <details><summary>安装后为什么看不到三条工作流？<i data-icon="plus"></i></summary><p>工作流共用总入口。先选中插件输入 workflows。若没有显示三条路线，核对安装版本和启用状态，关闭旧会话后新开会话。如果仍只见旧版，检查本地市场指向的目录是否正确，避免同时加载两份同名技能。</p></details>
       <details><summary>为什么这次建议和上次不同？<i data-icon="plus"></i></summary><p>要求列出原话、条件、证据和新结论。核对材料范围与标准版本。要区分新证据、负责人改选和模型建议，原话应以原始记录为准。</p></details>
       <details><summary>会逐条输出全部 65 条检查条件吗？<i data-icon="plus"></i></summary><p>日常只展开影响这次选择的内容。需要全面核对时，可以要求按适用条件列出覆盖范围、缺失依据和不适用的原因。</p></details>
     </section>
@@ -147,7 +188,7 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.4.0" &amp;&amp;
 </div>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.21.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>

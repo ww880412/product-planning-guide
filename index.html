@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="产品规划与决策助手面向产品负责人，从市场和客户材料推导产品机会、比较投入，检查规划里的数字和承诺。">
+<meta name="description" content="在 Codex 使用产品规划与决策助手，分步做战略、产品与业务规划，独立判断机会、产品、商业模式、资源取舍和现有规划。">
 <title>产品首页 · Product Planning</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="styles.css">
@@ -16,21 +16,70 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html" aria-current="page">产品首页</a><a href="guide.html">使用指南</a><a href="releases.html">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.4.0.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.21.2.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
-<section class="hero">
-  <div class="wrap intro">
-    <div class="copy">
-      <a href="releases.html" class="news"><span>v0.4.0</span>产品规划与决策助手<i data-icon="arrow"></i></a>
-      <h1>从市场痛点，<br><em>到值得投入的产品。</em></h1>
-      <p class="lead">把访谈、现有方案和路标交给 Codex。<br>判断哪些需求该进下一版，再逐条核对规划里的投入、数字和承诺。</p>
-      <div class="actions"><a class="button" href="guide.html">试做一份规划<i data-icon="arrow"></i></a><a class="button secondary" href="#case"><i data-icon="play"></i>看决策过程</a></div>
+<div class="wrap planning">
+  <div class="choose">
+    <a class="eyebrow" href="releases.html">CODEX 插件　/　v0.21.2 <i data-icon="arrow"></i></a>
+    <h1>产品规划与决策助手</h1>
+    <p class="lead">从方向、产品或经营目标开始。选一条工作流，看看做决定需要哪些依据。</p>
+    <div class="routes" role="group" aria-label="切换工作流示例">
+      <button data-route="strategy" aria-controls="panel-strategy" aria-pressed="true">
+        <span class="mono">01</span><span><strong>战略规划</strong>有限的资源，投在哪条线上？</span><i data-icon="arrow"></i>
+      </button>
+      <button data-route="product" aria-controls="panel-product" aria-pressed="false">
+        <span class="mono">02</span><span><strong>产品规划</strong>客户为什么换，下一版做什么？</span><i data-icon="arrow"></i>
+      </button>
+      <button data-route="business" aria-controls="panel-business" aria-pressed="false">
+        <span class="mono">03</span><span><strong>业务规划</strong>收入目标靠哪些客户和产能兑现？</span><i data-icon="arrow"></i>
+      </button>
     </div>
-    <div class="illustration"><img src="layers.svg" width="660" height="510" alt="从客户痛点、产品取舍到规划检查，逐层判断产品方向"></div>
+    <div class="start"><a class="button" href="guide.html#install">安装到 Codex <i data-icon="arrow"></i></a><a href="#uses">只问一个问题 ↓</a></div>
   </div>
-</section>
-<section id="case" class="band block">
+  <div class="panels" aria-live="polite">
+    <section class="route-panel" id="panel-strategy">
+      <div class="plate"><span>模拟案例　/　方向与组合</span><span>01　/　03</span></div>
+      <img width="540" height="150" src="layers.svg#strategy" alt="">
+      <h2>一支团队，两个方向</h2>
+      <p>先保盘点交付，单独核算大屏定制的收益。验证异常核对能否复用，再决定是否共建。</p>
+      <div class="ask"><code>$product-planning strategy</code><button data-copy="#ask-strategy"><i data-icon="copy"></i>复制完整提问</button></div>
+      <span hidden id="ask-strategy">$product-planning strategy 盘点工具有 5 家存量客户，大屏只有 1 家提出定制。两者可能共用异常核对能力。只有一支交付团队，怎么分配资源？什么条件下应当改选？</span>
+      <a class="textlink" href="guide.html#strategy">看提问和步骤 <i data-icon="arrow"></i></a>
+    </section>
+    <section class="route-panel" id="panel-product" hidden>
+      <div class="plate"><span>模拟案例　/　产品定义与路标</span><span>02　/　03</span></div>
+      <img width="540" height="150" src="layers.svg#product" alt="">
+      <h2>先预警，还是自动补货？</h2>
+      <p>首版做缺货预警，药师保留审批权。并行对照人工全查，核实能否省时且不增加漏查。</p>
+      <div class="ask"><code>$product-planning product</code><button data-copy="#ask-product"><i data-icon="copy"></i>复制完整提问</button></div>
+      <span hidden id="ask-product">$product-planning product 药房店员每天手工核查库存，库存数据每小时更新，补货必须由药师审批。从产品定义开始，比较缺货预警和自动补货，给出首版边界与验证方法。</span>
+      <a class="textlink" href="guide.html#product">看提问和步骤 <i data-icon="arrow"></i></a>
+    </section>
+    <section class="route-panel" id="panel-business" hidden>
+      <div class="plate"><span>模拟案例　/　客户与经营目标</span><span>03　/　03</span></div>
+      <img width="540" height="150" src="layers.svg#business" alt="">
+      <h2>本季能交付 25 万吗？</h2>
+      <p>6 家可新签，交付上限 15 万，至少缺 10 万。保住目标要拿下 5 家，同时增加 2 家交付能力。</p>
+      <div class="ask"><code>$product-planning business</code><button data-copy="#ask-business"><i data-icon="copy"></i>复制完整提问</button></div>
+      <span hidden id="ask-business">$product-planning business 能接触 10 家客户，4 家合同里已含使用权，其余每家可新签 5 万。本季最多交付 3 家，目标新签并交付 25 万。请核对客户选择、缺口和资源条件。</span>
+      <a class="textlink" href="guide.html#business">看提问和步骤 <i data-icon="arrow"></i></a>
+    </section>
+  </div>
+</div>
+<section class="band" id="uses"><div class="wrap solo">
+  <div><p class="eyebrow">五项独立能力</p><h2>只问这一次，<br>也能直接判断。</h2>
+  <p>选中插件，直接说明这次要解决的问题。需要看完整目录时，输入 <code>skills</code>。</p>
+  <a class="textlink" href="guide.html#shortcuts">查看全部调用方式 <i data-icon="arrow"></i></a></div>
+  <div class="questions">
+    <div><strong>产品机会探索</strong><p id="item0">这些访谈里，谁遇到了值得解决的问题？</p><button data-copy="#item0" aria-label="复制产品机会探索示例"><i data-icon="copy"></i></button></div>
+    <div><strong>产品判断</strong><p id="item1">客户已经有了替代办法，为什么还要换？</p><button data-copy="#item1" aria-label="复制产品判断示例"><i data-icon="copy"></i></button></div>
+    <div><strong>业务判断</strong><p id="item2">一单收入 20 万，适配 10 万，驻场 12 万，还赚吗？</p><button data-copy="#item2" aria-label="复制业务判断示例"><i data-icon="copy"></i></button></div>
+    <div><strong>综合决策与取舍</strong><p id="item3">团队只剩一周，先保交付还是先做演示？</p><button data-copy="#item3" aria-label="复制综合决策与取舍示例"><i data-icon="copy"></i></button></div>
+    <div><strong>产品规划审阅</strong><p id="item4">整份规划里，哪项决定最值得重新讨论？</p><button data-copy="#item4" aria-label="复制产品规划审阅示例"><i data-icon="copy"></i></button></div>
+  </div>
+</div></section>
+<section id="case" class="block">
   <div class="wrap">
     <div class="heading"><div><p class="eyebrow">模拟案例 · 同一批材料</p><h2>下一版，先满足谁的需求？</h2></div>
       <div class="segmented" role="group" aria-label="切换模拟案例"><button data-case="0" aria-pressed="true"><i data-icon="code"></i>研发交班</button><button data-case="1" aria-pressed="false"><i data-icon="file"></i>合同审批</button></div>
@@ -56,26 +105,13 @@
     <div class="comparison"><div><span>原提案</span><p id="before"></p></div><i data-icon="arrow"></i><div><span>建议带回评审会的结论</span><p id="after"></p></div></div>
   </div>
 </section>
-<section class="block wrap" id="uses">
-  <p class="eyebrow">规划 · 检查 · 复查</p><h2>把选择和依据一起带进评审会</h2>
-  <div class="use-list">
-    <a href="guide.html#plan"><i data-icon="layers"></i><h3>哪些需求该做成产品？</h3><p>从客户遇到的损失出发，查现有做法还缺什么。拿到产品组合、客户换用的理由、验收指标和投入顺序。</p><span>看完整规划 <i data-icon="arrow"></i></span></a>
-    <a href="guide.html#check"><i data-icon="checkfile"></i><h3>哪句承诺站不住？</h3><p>对照原始证据，保留能成立的部分。分清哪些承诺必须改、哪些做法值得优化，哪些只是可选的思路。</p><span>看逐句检查 <i data-icon="arrow"></i></span></a>
-    <a href="guide.html#resume"><i data-icon="history"></i><h3>什么证据会让你改选？</h3><p>新证据或标准变化后，区分哪些判断要重查、哪些仍有依据。试用新标准前后，可以对照同一份稿件。</p><span>看如何续接 <i data-icon="arrow"></i></span></a>
-  </div>
-</section>
-<section class="proof band"><div class="wrap proof-inner">
-  <div><p class="eyebrow">用自己的项目验证</p><h2>多用一个插件，<br>决策会更好吗？</h2>
-  <p>选一份做过决定的规划，先藏起结果。让普通对话、拿到同一套方法的对话和插件分别处理相同材料。检查谁能指出改变结论的那条证据。</p>
-  <a class="textlink" href="guide.html#compare">试一次同题对照 <i data-icon="arrow"></i></a></div>
-  <dl><div><dt>少错批</dt><dd>已有配置能解决的问题，还有多少被建议重新开发？</dd></div>
-  <div><dt>少错拒</dt><dd>有证据、能交付的机会，还有多少被无限期搁置？</dd></div>
-  <div><dt>看总用时</dt><dd>算上核实依据、纠错和补材料，负责人多久能作出决定？</dd></div></dl>
+<section class="band"><div class="wrap bottom">
+  <div><h2>带上自己的材料试一次</h2><p>用同一道问题比较建议、遗漏和核对时间。<a class="textlink" href="guide.html#compare">查看对照方法</a></p></div>
+  <a class="button" href="guide.html#practice">试做一份完整规划<i data-icon="arrow"></i></a>
 </div></section>
-<section><div class="wrap bottom"><div><h2>从你手上的一份材料开始</h2><p>先试模拟题，再带入有权使用的客户材料。<a href="releases.html">查看本版验证范围</a></p></div><a class="button" href="guide.html#start">复制完整示例<i data-icon="arrow"></i></a></div></section>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.4.0</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.21.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>
