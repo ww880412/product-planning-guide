@@ -16,13 +16,13 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html" aria-current="page">使用指南</a><a href="releases.html">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.21.2.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.26.2.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
 <div class="wrap docs">
   <aside>
     <div class="toc">
-      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.21.2</a></div>
+      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.26.2</a></div>
       <nav aria-label="指南目录">
         <a href="#start">快速上手</a><a href="#install">安装与启用</a>
         <span>三条工作流</span><a href="#strategy">战略规划</a><a href="#product">产品规划</a><a href="#business">业务规划</a><span>典型任务</span><a href="#practice">完整案例</a>
@@ -44,22 +44,22 @@
     </section>
     <section id="install" class="chapter">
       <h2>安装与启用</h2>
-      <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
+      <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。接续工具还需要 Codex 能找到支持 <code>node:sqlite</code> 的 Node.js，本版使用 Node.js 24.13.0 验证。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
       <h3>1　下载并核对 ZIP</h3>
-      <p>把<a download href="downloads/product-planning-public-0.21.2.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
-      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.21.2.zip"</pre></div>
+      <p>把<a download href="downloads/product-planning-public-0.26.2.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
+      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.26.2.zip"</pre></div>
       <h3>2　解压到固定目录</h3>
       <p>请保留解压目录。以下命令只创建新目录，遇到已有同名目录会停止。若这个版本已经安装，直接跳到第 4 步核对。</p>
       <div class="code"><button data-copy="#unpack" aria-label="复制解压命令"><i data-icon="copy"></i></button><pre id="unpack">base="$HOME/.codex/local-marketplaces/product-planning-public"
-mkdir -p "$base" &amp;&amp; mkdir "$base/0.21.2" &amp;&amp;
-  unzip -q "$HOME/Downloads/product-planning-public-0.21.2.zip" -d "$base/0.21.2"</pre></div>
+mkdir -p "$base" &amp;&amp; mkdir "$base/0.26.2" &amp;&amp;
+  unzip -q "$HOME/Downloads/product-planning-public-0.26.2.zip" -d "$base/0.26.2"</pre></div>
       <h3>3　登记本地市场并安装</h3>
       <p>确认解压成功后再执行。第一条命令登记这个插件的本地来源，第二条把插件装进 Codex。</p>
-      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.21.2" &amp;&amp;
+      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.26.2" &amp;&amp;
   codex plugin add product-planning@product-planning-public</pre></div>
       <h3>4　确认版本，打开新会话</h3>
       <div class="code"><button data-copy="#verify" aria-label="复制版本检查命令"><i data-icon="copy"></i></button><pre id="verify">codex plugin list -m product-planning-public --json</pre></div>
-      <p>找到 <code>version</code> 为 <code>0.21.2</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。新开会话，用 @ 选中插件后发送 <code>workflows</code>，再试一道<a href="#strategy">战略规划题</a>。</p>
+      <p>找到 <code>version</code> 为 <code>0.26.2</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。新开会话，用 @ 选中插件后发送 <code>workflows</code>，再试一道<a href="#strategy">战略规划题</a>。</p>
     </section>
     <section id="strategy" class="chapter">
       <p class="eyebrow">01 / 战略规划</p><h2>有限的资源，投在哪条线上？</h2>
@@ -140,7 +140,12 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.21.2" &amp;&amp;
       <p>先说明要复查的方向。若同一来源有变动或依赖不清，可能连同相关判断一起重查。中途可以插入一次检查，再说“回到刚才的问题，哪些已定，哪些还要选？”</p>
       <div class="snippet"><p id="diff">最近十笔合同八成时间在等签字。只更新合同审批，保留原来的条件和目标，指出哪些建议变了。</p><button data-copy="#diff"><i data-icon="copy"></i>复制示例</button></div>
       <p>现在先查签字排队和授权安排。审批总时长仍是目标。只有材料核查成为主要瓶颈时，才重新考虑智能预审。</p>
-      <h3>切换会话前</h3>
+      <h3 id="continuity">在同一项目中自动接续</h3>
+      <p>启用前请核对<a href="#privacy">数据与权限</a>。如需自动接续，在 Codex 中检查本版的 SessionStart、UserPromptSubmit 和 Stop 三个 Hook。它们都通过 Node.js 运行插件目录中的 <code>runtime/hook.mjs</code>。确认来源和执行路径可信后再授权。</p>
+      <p>在项目根目录打开会话，可请 Codex 按下面的要求配置。项目记录保存在本机，新会话从同一目录开始。安装和升级都不会自动授予新项目权限。</p>
+      <div class="snippet"><p id="enable-continuity">仅为当前项目根目录启用产品规划助手的自动接续，允许读取、分析和保存规划记录。保留其他项目设置，核对权限是否生效，不改源文档。</p><button data-copy="#enable-continuity"><i data-icon="copy"></i>复制示例</button></div>
+      <p>例如，上次只确认了夜班试点的目标。在新会话中说“接着夜班试点的产品规划，把第二章压成三句话，只读，保留未定项”。未开启接续时，可按下面的方式手动交接。</p>
+      <h3>用摘要手动交接</h3>
       <div class="snippet"><p id="handover">我决定只在业务一组试签字轮值两周，不立项开发 AI 助手。研发还没定。给我一段交接摘要，保留原话和出处，不写文件。</p><button data-copy="#handover"><i data-icon="copy"></i>复制示例</button></div>
       <h3>在新会话里</h3><p>贴入摘要并提供获准查阅的决定原文，再发下面这句。只有摘要时，插件会标出尚未核实的内容。</p>
       <div class="snippet"><p id="resume-prompt">继续上次的产品规划。只核对我给的会议记录和交接摘要，哪些是原决定，哪些只是建议？合同下一步看什么？</p><button data-copy="#resume-prompt"><i data-icon="copy"></i>复制示例</button></div>
@@ -176,7 +181,8 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.21.2" &amp;&amp;
     <section class="chapter" id="privacy">
       <h2>数据与权限</h2>
       <p>只提供有权交给当前 Codex 环境与所选模型的内容，优先使用脱敏片段。核对程序在本地运行。对话中的问题、摘要和引文仍会由所选模型处理。</p>
-      <p>检查默认只读。插件不在后台同步其他聊天，不代替负责人批准，不自动联系评审人。保存决定或改稿前请明确给出授权和文件范围。</p>
+      <p>自动接续默认关闭。开启后，项目中的委托原话、判断、决定和稿件可保存在本机，相关内容会随新会话交给所选模型。授权保存记录不会授予源文档写入权。插件不会自行找回未保存的聊天。</p>
+      <details><summary>怎样核对或撤销项目授权？<i data-icon="plus"></i></summary><p>检查 Codex 用户目录下的 <code>product-planning/projects.json</code>。用户目录由 <code>CODEX_HOME</code> 指定，默认是 <code>~/.codex</code>。数组中每个项目只留一项，<code>projectDir</code> 填项目根目录的真实绝对路径。<code>read</code> 和 <code>analyze</code> 均为 true 时允许读取和分析，<code>save</code> 为 true 时还可保存。要停用接续，移除该项目的授权项，保留其他项目设置。撤权后原记录仍在本机。</p></details>
     </section>
     <section class="chapter" id="faq">
       <h2>常见问题</h2>
@@ -188,7 +194,7 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.21.2" &amp;&amp;
 </div>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.21.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.26.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>
