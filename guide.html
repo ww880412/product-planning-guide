@@ -16,13 +16,13 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html" aria-current="page">使用指南</a><a href="releases.html">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.26.2.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.27.1.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
 <div class="wrap docs">
   <aside>
     <div class="toc">
-      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.26.2</a></div>
+      <div class="toc-title"><i data-icon="book"></i>使用指南<a class="mono" href="releases.html">v0.27.1</a></div>
       <nav aria-label="指南目录">
         <a href="#start">快速上手</a><a href="#install">安装与启用</a>
         <span>三条工作流</span><a href="#strategy">战略规划</a><a href="#product">产品规划</a><a href="#business">业务规划</a><span>典型任务</span><a href="#practice">完整案例</a>
@@ -46,20 +46,20 @@
       <h2>安装与启用</h2>
       <p>公开版供 Codex 使用。已有同名插件时请先核对来源，避免重复安装。以下命令适用于 macOS 终端，需能运行 <code>codex plugin</code> 和 Python 3。接续工具还需要 Codex 能找到支持 <code>node:sqlite</code> 的 Node.js，本版使用 Node.js 24.13.0 验证。先到<a href="releases.html">版本发布页</a>核对当前版本和校验值。已安装旧版的用户先看<a href="releases.html#upgrade">升级与回退</a>。</p>
       <h3>1　下载并核对 ZIP</h3>
-      <p>把<a download href="downloads/product-planning-public-0.26.2.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
-      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.26.2.zip"</pre></div>
+      <p>把<a download href="downloads/product-planning-public-0.27.1.zip">插件包</a>保存在「下载」文件夹，保留文件名。执行下方命令，检查输出是否和发布页一致。如果不同，请停止安装。</p>
+      <div class="code"><button data-copy="#hash-command" aria-label="复制校验命令"><i data-icon="copy"></i></button><pre id="hash-command">shasum -a 256 "$HOME/Downloads/product-planning-public-0.27.1.zip"</pre></div>
       <h3>2　解压到固定目录</h3>
       <p>请保留解压目录。以下命令只创建新目录，遇到已有同名目录会停止。若这个版本已经安装，直接跳到第 4 步核对。</p>
       <div class="code"><button data-copy="#unpack" aria-label="复制解压命令"><i data-icon="copy"></i></button><pre id="unpack">base="$HOME/.codex/local-marketplaces/product-planning-public"
-mkdir -p "$base" &amp;&amp; mkdir "$base/0.26.2" &amp;&amp;
-  unzip -q "$HOME/Downloads/product-planning-public-0.26.2.zip" -d "$base/0.26.2"</pre></div>
+mkdir -p "$base" &amp;&amp; mkdir "$base/0.27.1" &amp;&amp;
+  unzip -q "$HOME/Downloads/product-planning-public-0.27.1.zip" -d "$base/0.27.1"</pre></div>
       <h3>3　登记本地市场并安装</h3>
       <p>确认解压成功后再执行。第一条命令登记这个插件的本地来源，第二条把插件装进 Codex。</p>
-      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.26.2" &amp;&amp;
+      <div class="code"><button data-copy="#install-command" aria-label="复制安装命令"><i data-icon="copy"></i></button><pre id="install-command">codex plugin marketplace add "$HOME/.codex/local-marketplaces/product-planning-public/0.27.1" &amp;&amp;
   codex plugin add product-planning@product-planning-public</pre></div>
       <h3>4　确认版本，打开新会话</h3>
       <div class="code"><button data-copy="#verify" aria-label="复制版本检查命令"><i data-icon="copy"></i></button><pre id="verify">codex plugin list -m product-planning-public --json</pre></div>
-      <p>找到 <code>version</code> 为 <code>0.26.2</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。新开会话，用 @ 选中插件后发送 <code>workflows</code>，再试一道<a href="#strategy">战略规划题</a>。</p>
+      <p>找到 <code>version</code> 为 <code>0.27.1</code> 的条目，确认 <code>installed</code> 和 <code>enabled</code> 均为 <code>true</code>。新开会话，用 @ 选中插件后发送 <code>workflows</code>，再试一道<a href="#strategy">战略规划题</a>。</p>
     </section>
     <section id="strategy" class="chapter">
       <p class="eyebrow">01 / 战略规划</p><h2>有限的资源，投在哪条线上？</h2>
@@ -194,7 +194,7 @@ mkdir -p "$base" &amp;&amp; mkdir "$base/0.26.2" &amp;&amp;
 </div>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.26.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.27.1</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>

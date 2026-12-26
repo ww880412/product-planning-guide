@@ -16,27 +16,27 @@
 <header class="top"><div class="wrap topbar">
 <a class="brand" href="index.html"><img width="36" height="38" src="mark.svg" alt="">Product Planning</a>
 <nav aria-label="主导航"><a href="index.html">产品首页</a><a href="guide.html">使用指南</a><a href="releases.html" aria-current="page">版本发布</a></nav>
-<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.26.2.zip"><i data-icon="download"></i>下载插件</a></div>
+<div class="utilities"><button id="theme" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button><a class="button compact" download href="downloads/product-planning-public-0.27.1.zip"><i data-icon="download"></i>下载插件</a></div>
 </div></header>
 <main id="main">
 <div class="wrap releases-body">
   <div class="release-title">
     <p class="eyebrow">产品规划与决策助手　/　版本发布</p>
-    <h1>安装 v0.26.2 到 Codex</h1>
+    <h1>安装 v0.27.1 到 Codex</h1>
     <p class="lead">首次使用请下载插件并按指南安装。已有旧版请先看<a class="textlink" href="#upgrade">升级与回退</a>，保留原安装目录。</p>
   </div>
   <section id="current" class="latest">
     <div class="release-overview">
-      <div class="release-meta"><span class="badge">公开版本</span><time>2026-12-25</time></div>
-      <h2>换会话继续规划，交稿前核对原委托</h2>
-      <p>开启项目接续后，可以从上次停下的章节继续，分清已确认的目标、待验证的预期和还没交的成果。</p>
-      <ul class="checked"><li>分开记录不同项目的战略、产品和业务规划，临时插问后可以回到原来的步骤。</li><li>只读改写保留原稿的范围和限定。负责人只确认目标时，衡量方式仍可待定。</li><li>交稿前对照原委托、最新决定和已有成果，指出遗漏、越界和把预期写成实绩的地方。</li></ul>
+      <div class="release-meta"><span class="badge">公开版本</span><time>2026-12-26</time></div>
+      <h2>规划答复不再附带临时保存进度</h2>
+      <p>已授权的项目会在答复核对后自动保存。正常保存时不打断对话，保存失败时单独提醒。</p>
+      <ul class="checked"><li>区分只读请求、追加和更正，保留原始交付名称，支持跨会话查询待交内容。</li><li>核对实际答复后再保存，正常完成时无需提示。</li><li>保存失败时区分已登记的变更和未保存的答复。</li></ul>
     </div>
     <div class="download-pane">
-      <div class="package"><div><i data-icon="box"></i></div><div><strong>Codex 插件包</strong><span>ZIP　·　424.6 KB</span></div></div>
-      <a class="button" download href="downloads/product-planning-public-0.26.2.zip"><i data-icon="download"></i>下载 v0.26.2</a>
+      <div class="package"><div><i data-icon="box"></i></div><div><strong>Codex 插件包</strong><span>ZIP　·　428.4 KB</span></div></div>
+      <a class="button" download href="downloads/product-planning-public-0.27.1.zip"><i data-icon="download"></i>下载 v0.27.1</a>
       <a class="install-link" href="guide.html#install">查看安装步骤 <i data-icon="arrow"></i></a>
-      <div class="hash"><div><a download href="downloads/product-planning-public-0.26.2.zip.sha256">SHA-256<i data-icon="download"></i></a><button data-copy="#sha"><i data-icon="copy"></i>复制</button></div><code id="sha">969d3785de96fdf02fc1ec8f60f5b26f44f612c69dd2af7f59fb213fd2343614</code></div>
+      <div class="hash"><div><a download href="downloads/product-planning-public-0.27.1.zip.sha256">SHA-256<i data-icon="download"></i></a><button data-copy="#sha"><i data-icon="copy"></i>复制</button></div><code id="sha">72c652b945e9d0dffdd030828d8929433ab9981d692a02770055d25461f91ad3</code></div>
     </div>
   </section>
   <section class="release-section">
@@ -47,7 +47,7 @@
   </section>
   <section class="environment">
     <i data-icon="shield"></i><div><h3>兼容与验证</h3>
-    <p>需要支持本地插件的 Codex 和 Python 3。接续工具使用支持 SQLite 的 Node.js，本版使用 24.13.0 验证。公开包在隔离环境完成安装，已核对 8 个入口。自动接续默认关闭，需单独授权。</p>
+    <p>需要支持本地插件的 Codex 和 Python 3。接续工具使用支持 SQLite 的 Node.js，本版使用 24.13.0 验证。在 Codex 的 12 个新进程中完成 16 轮虚构委托，覆盖静默保存、失败提醒、跨会话接续和撤权。</p>
     <p><a class="textlink" href="guide.html#start">查看工作流与进度控制 <i data-icon="arrow"></i></a></p>
     <p>在同一项目中<a href="guide.html#continuity">开启自动接续</a>，新会话就能读取获准保存的记录。也可以只带交接摘要和原始材料继续。</p></div>
   </section>
@@ -67,11 +67,11 @@
       <div><p>如已有可信旧包，请先核对原校验值。使用保留的旧目录，按相同替换顺序登记旧版来源并安装，再核对启用状态。请把命令里的版本号换成所选版本。</p><p>切换版本不改变原始决定。旧版可能不支持新版的续接记录，重新核对时请提供原始材料。</p></div>
     </details>
   </section>
-  <section class="release-section" id="history"><h2>历史版本</h2><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.21.2">v0.21.2 · 版本说明与下载</a></p><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.4.0">v0.4.0 · 版本说明与下载</a></p></section>
+  <section class="release-section" id="history"><h2>历史版本</h2><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.26.2">v0.26.2 · 版本说明与下载</a></p><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.21.2">v0.21.2 · 版本说明与下载</a></p><p><a href="https://github.com/ww880412/product-planning-guide/releases/tag/v0.4.0">v0.4.0 · 版本说明与下载</a></p></section>
 </div>
 
 </main>
-<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.26.2</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap footer"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="30" alt="">Product Planning</a><a href="releases.html">v0.27.1</a><span>产品规划与决策助手 · Codex 插件</span><a href="guide.html#privacy">数据与权限</a><a href="#main" class="back">返回顶部 <i data-icon="up"></i></a></div></footer>
 <div class="toast" role="status"></div>
 <dialog id="fallback"><h3>复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="button">关闭</button></form></dialog>
 </body></html>
